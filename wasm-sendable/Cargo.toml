@@ -16,9 +16,6 @@ wasm-sendable-macro = { path = "../wasm-sendable-macro", version = "0.1.0" }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 send_wrapper = { version = "0.6", features = ["futures"] }
 
-[package.metadata.docs.rs]
-targets = ["wasm32-unknown-unknown", "x86_64-unknown-linux-gnu"]
-
 [lints]
 workspace = true
 
