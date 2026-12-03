@@ -1,24 +1,4 @@
-//! `#[sendable]`: an `async fn` whose future is `Send` on single-threaded wasm32.
-//!
-//! Some exports, such as BoltFFI's, require their futures to be `Send` even on
-//! wasm32. A browser `fetch` future is not `Send`. On wasm32 without threads
-//! there is one thread, so the future is wrapped in
-//! [`send_wrapper::SendWrapper`], which asserts `Send` and panics at runtime if
-//! it is ever polled on another thread. On every other target the wrapper is
-//! absent and the future is returned unchanged.
-//!
-//! ```ignore
-//! use wasm_sendable::sendable;
-//!
-//! struct Client;
-//!
-//! impl Client {
-//!     #[sendable]
-//!     pub async fn fetch(&self, url: String) -> Result<String, std::io::Error> {
-//!         Ok(url)
-//!     }
-//! }
-//! ```
+#![doc = include_str!("../README.md")]
 
 // The expansion names this crate by its path, which lets the tests here use it.
 extern crate self as wasm_sendable;

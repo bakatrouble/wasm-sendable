@@ -1,11 +1,4 @@
-//! The `#[sendable]` attribute.
-//!
-//! It keeps an `async fn` exactly as written, so its signature stays visible
-//! to whatever reads it (BoltFFI reads the signature of each export), and
-//! replaces only the body. The body runs inside
-//! `::wasm_sendable::__private::wrap`, which asserts `Send` on wasm32 and does
-//! nothing on other targets. The return type is copied from the signature so
-//! the `?` operator inside the body has a type to convert into.
+#![doc = include_str!("../README.md")]
 
 use proc_macro::TokenStream;
 use proc_macro2::Span;

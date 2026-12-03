@@ -5,6 +5,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+readme = "README.md"
+repository = "https://github.com/bakatrouble/wasm-sendable"
+keywords = ["proc-macro", "wasm", "async", "send", "wasm32"]
+categories = ["development-tools::procedural-macro-helpers", "wasm"]
 
 [lib]
 proc-macro = true
