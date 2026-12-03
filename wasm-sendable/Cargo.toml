@@ -1,0 +1,19 @@
+[package]
+name = "wasm-sendable"
+description = "Makes an async fn's future Send on single-threaded wasm32, for BoltFFI exports."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wasm-sendable-macro = { path = "../wasm-sendable-macro", version = "0.1.0" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+send_wrapper = { version = "0.6", features = ["futures"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+futures-executor = "0.3"
